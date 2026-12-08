@@ -1,0 +1,58 @@
+@charset "UTF-8";
+
+/* ⚠️ Noto Sans KR 은 **반드시 여기서 싣는다.**
+   원본 `reset.css` 는 `//fonts.gstatic.com/ea/notosanskr/v2/...`(구글 early-access)에서
+   5 weight × 3 포맷 = 15개를 불러오는데, 그 서비스는 종료돼 **전부 404 + CORS 차단**이다
+   (원본 luxjay/gioia 도 같은 콘솔 에러가 난다). 죽은 `@font-face` 를 지우고 현행
+   CSS2 엔드포인트로 바꿨다. 쓰는 굵기는 100/300/400/500/600/700 이라 가변축으로 덮는다.
+   `preview-handler.applyFont` 는 **업주가 고른 폰트만** 싣는다 — 기본값은 템플릿 몫이다. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
+/* Theme CSS — t-template-PET (원본 luxjay.co.kr / 대조 gioiapoolvilla.co.kr)
+   ⚠️ 백오피스(js/preview-handler.js)가 덮어쓰는 토큰은 아래 5개뿐이다.
+      다른 이름을 추가해도 업주가 바꿀 수 없다.
+
+   ⚠️ **두 원본은 색이 완전히 같다** — 공통 셀렉터 53개 중 다른 값이 하나도 없다.
+      「두 사이트가 갈리는 색」을 근거로 토큰을 고를 수 없어서, 역할과 사용처로 정했다.
+
+   이 스킨의 색은 세 계열이 따로 논다.
+     🔴 빨강 `#e60012` / `#e82c3c`  헤더 예약 버튼            → 고정
+     🟢 초록 `#61b253` / `#1e7900` / `#9ad288`  푸터 구분선·알약 → 고정 (아래 참고)
+     🔵 파랑 `#88a8c5` / `#c2cfda` / `#7396b6` / `#eaf5ff`  표·예약 버튼 → **secondary**
+
+   ⚠️ **초록을 토큰으로 빼지 않은 이유** — 푸터 배경이 CSS 색이 아니라
+      `footer_bg.png` / `ft_bg_m.png` **이미지**다. 초록이 이미지에 구워져 있어서
+      토큰으로 묶어도 업주가 색을 바꾸면 구분선·알약만 바뀌고 배경은 초록 그대로
+      남아 어긋난다. (사용자 판단 2026-09-15) */
+
+:root {
+  /* 페이지 바탕 — `#wrap` 배경 + `.body_bg` 바탕.
+     다른 템플릿에서도 primary 는 연한 배경 톤이라(I/G `#f5f5f5` · L `#dbdbdb`) 역할이 맞는다. */
+  --color-primary: #f4f7ef;
+
+  /* 브랜드 포인트 — 서브 표와 예약 버튼의 파랑 계열을 하나로 묶었다.
+     쓰는 곳(본문에서 면적이 가장 큰 색 계열):
+       `.table_default` 상단선 2px      → secondary 84% + 흰색
+       `.table_default` 격자 1px        → secondary 45% + 흰색
+       `.table_default .bg` 강조행      → secondary 11% + 흰색
+       `.table_wrap .btn_wrap .btn_reserve` 테두리 / hover 배경·테두리 → secondary
+     ⚠️ 원본은 버튼 테두리 `#7296b4` / hover `#7396b6` 로 갈라 놨는데
+        차이가 (1,0,2) 인 오타 수준이라 하나로 통합했다. */
+  --color-secondary: #7396b6;
+
+  /* ── 폰트 ──────────────────────────────────────────────
+     ⚠️ **원본이 쓰는 서체는 2종뿐이다** — GmarketSans(제목) + Noto Sans KR(본문).
+        슬롯은 3개라 en-main 과 ko-main 이 같은 값이 된다. 슬롯 수가 백오피스 고정이라
+        억지로 다른 서체를 끼우지 않고 그대로 둔다.
+     ⚠️ GmarketSans 는 자체 호스팅이다 — `fonts/` 에 woff2/woff 3 weight(300/400/600),
+        `@font-face` 는 `styles/reset.css` 맨 위에 있다. */
+
+  /* 영문 제목·라벨 — `.title_box h3` / `.sub_title h3` / `.visual_txt strong` /
+     PC LNB / `.footer .tel` / `.reserve_info h3` / `.travel_list h4` / dt 류 */
+  --font-en-main: 'GmarketSans';
+
+  /* 한글 제목 — 원본은 한/영 제목 서체가 같다 */
+  --font-ko-main: 'GmarketSans';
+
+  /* 한글 본문 — reset.css 전역 기본 서체 */
+  --font-ko-sub: 'Noto Sans KR';
+}
